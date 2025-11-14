@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Journal App</title>
+
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Hamburger -->
+  <button id="menuBtn" class="menu-btn">☰</button>
+
+  <!-- Dark Mode -->
+  <button id="darkToggle" class="dark-mode-toggle">
+    <span class="material-icons">dark_mode</span>
+  </button>
+
+  <!-- Welcome Page -->
+  <div id="welcomePage" class="welcome-screen">
+    <h1>Welcome to Weather Journal</h1>
+    <p>Track your mood with weather insights ☁️</p>
+    <button id="startBtn">Get Started</button>
+  </div>
+
+  <!-- SINGLE MAIN CONTAINER (Correct) -->
+  <div class="main-container">
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <h2>Menu</h2>
+
+      <div class="nav-item" data-page="dashboard">Journal Entry</div>
+      <div class="nav-item" data-page="history">Journal History</div>
+      <div class="nav-item" data-page="analytics">Analytics</div>
+      <div class="nav-item" data-page="about">About Us</div>
+    </div>
+
+    <!-- ALL PAGES INSIDE SAME MAIN CONTAINER -->
+    <section id="page-dashboard" class="page-section">
+      <h1>Weather Journal</h1>
+      <div class="form-section">
+        <input id="city" placeholder="Enter city name">
+        <input id="mood" placeholder="How are you feeling today?">
+        <button id="generate">Get Weather</button>
+      </div>
+      <div id="loader"></div>
+      <div id="entryHolder"></div>
+    </section>
+
+    <section id="page-history" class="page-section hidden">
+      <h1>Journal History</h1>
+      <div class="filter-box">
+        <input type="date" id="filterDate">
+        <input type="text" placeholder="Search location..." id="filterLocation">
+        <button id="applyFilter">Apply Filters</button>
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <!-- ⭐ Analytics Page (Now Works) -->
+    <section id="page-analytics" class="page-section hidden">
+      <h1>Analytics</h1>
+
+      <div class="chart-container">
+        <h2>Mood Distribution</h2>
+        <canvas id="moodChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h2>Temperature Trend</h2>
+        <canvas id="tempChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h2>Weather Condition Frequency</h2>
+        <canvas id="conditionChart"></canvas>
+      </div>
+    </section>
+
+    <section id="page-about" class="page-section hidden">
+      <h1>About This App</h1>
+      <p>This app helps you track your mood along with weather conditions.</p>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

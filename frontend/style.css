@@ -1,0 +1,507 @@
+/* ==========================================================
+   GLOBAL SETUP
+   - Modern Font (Inter)
+   - Light & Dark mode variables
+   - Smooth transitions
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --text-main: #1f2937;
+  --text-light: #6b7280;
+  --accent: #2563eb;
+  --shadow: rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --border: #374151;
+  --text-main: #f9fafb;
+  --text-light: #9ca3af;
+  --accent: #3b82f6;
+  --shadow: rgba(255,255,255,0.05);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  transition: 0.3s ease;
+  overflow-x: hidden;
+}
+
+
+/* ==========================================================
+   SIDEBAR & HAMBURGER BUTTON
+========================================================== */
+
+.menu-btn {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 2000;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: 0.2s ease;
+}
+
+.menu-btn:hover {
+  transform: scale(1.05);
+}
+
+.menu-btn .material-icons {
+  font-size: 24px;
+  color: var(--text-main);
+}
+
+/* ---- Overlay blur when sidebar active ---- */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  backdrop-filter: blur(3px);
+  background: rgba(0,0,0,0.25);
+  display: none;
+  z-index: 1400;
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* ---- Sidebar ---- */
+
+.sidebar {
+  position: fixed;
+  left: -330px;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 25px;
+  transition: 0.35s ease;
+  box-shadow: 4px 0 14px var(--shadow);
+  z-index: 1500;
+  overflow-y: auto;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 22px;
+}
+
+/* ---- Sidebar Entry Card ---- */
+.entry-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.entry-card:hover {
+  background: var(--border);
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   MAIN APP CONTAINER
+========================================================== */
+
+.main-container {
+  margin-left: 80px;
+  padding: 40px 20px;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;        /* Center horizontally */
+  justify-content: flex-start; /* Keep near top */
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 20px;
+}
+
+
+/* ==========================================================
+   INPUT FORM
+========================================================== */
+
+.form-section {
+  width: 100%;
+  max-width: 700px;
+}
+
+.form-section input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: var(--text-main);
+  transition: 0.15s ease;
+}
+
+.form-section input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  outline: none;
+}
+
+/* ---- Submit Button ---- */
+
+.form-section button {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.form-section button:hover {
+  background: #1e4fcc;
+  transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+   WEATHER CARD (Right Panel)
+========================================================== */
+
+#entryHolder {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 25px;
+  margin-top: 25px;
+  width: 100%;
+  max-width: 700px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+#entryHolder h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+#entryHolder p {
+  font-size: 15px;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+
+/* ==========================================================
+   DARK MODE BUTTON
+========================================================== */
+
+.dark-mode-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  background: var(--card);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  z-index: 1600;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.dark-mode-toggle:hover {
+  transform: scale(1.05);
+}
+
+.dark-mode-toggle .material-icons {
+  font-size: 26px;
+  color: var(--text-main);
+}
+
+
+/* ==========================================================
+   LOADER ANIMATION (for getting weather)
+========================================================== */
+
+.spinner{
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ==========================================================
+   TOAST NOTIFICATION (success message)
+========================================================== */
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--accent);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.4s ease;
+  z-index: 2000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sidebar default text */
+.sidebar {
+  color: var(--text-main);
+}
+
+/* Sidebar menu items */
+.nav-item {
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Active item (blue background, white text) */
+.nav-item.active {
+  background: var(--accent);
+  color: #ffffff !important;
+}
+
+/* Hover item */
+.nav-item:hover {
+  background: var(--border);
+  color: var(--text-main);
+}
+
+.dark .sidebar {
+  color: var(--text-main);
+}
+
+.dark .nav-item {
+  color: var(--text-main);
+}
+
+.dark .nav-item.active {
+  background: var(--accent);
+  color: #ffffff !important;
+}
+
+
+.dark .entry-card {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.dark .sidebar h2 {
+  color: #ffffff;
+}
+
+.welcome-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, #2563eb, #0e1a2b);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  z-index: 3000;
+  text-align: center;
+}
+
+.welcome-screen h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.welcome-screen p {
+  font-size: 20px;
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+.welcome-screen button {
+  background: white;
+  color: #2563eb;
+  padding: 14px 40px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.welcome-screen button:hover {
+  transform: translateY(-4px);
+  background: #e8efff;
+}
+
+.nav-item {
+  padding: 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--text-main);
+  transition: 0.2s;
+}
+
+.nav-item:hover {
+  background: var(--border);
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: var(--accent);
+  color: white !important;
+}
+
+.hidden {
+  display: none;
+}
+
+.page-section {
+  width: 100%;
+  max-width: 700px;
+}
+
+/* Filter box styling */
+.filter-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Date + text input styles */
+.filter-box input {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-main);
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* Fix date input icon color in dark mode */
+.dark .filter-box input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Hover & focus states */
+.filter-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+}
+
+/* Button style */
+#applyFilter {
+  background: var(--accent);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#applyFilter:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Make date input text follow theme */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0);
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.chart-container {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin: 25px 0;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.chart-container h2 {
+  margin-bottom: 15px;
+  color: var(--text-main);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+canvas {
+  width: 100% !important;
+  max-height: 350px;
+}
+
+#loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: spin 0.8s linear infinite;
+  display: none; /* IMPORTANT: hide initially */
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
