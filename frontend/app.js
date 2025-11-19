@@ -174,57 +174,142 @@ document.querySelectorAll(".nav-item").forEach((item) => {
    ANALYTICS CHARTS
 ========================================================== */
 
-let moodChart, tempChart, conditionChart;
+let moodChart, tempChart, conditionChart, moodWeatherChart;
 
 async function loadAnalytics() {
   const res = await fetch(`${BASE_URL}/getEntries`);
   const entries = await res.json();
 
+  /* ---------------------------------------------
+     1. Process Mood Count (Pie Chart)
+  --------------------------------------------- */
   const moods = {};
-  const temps = [];
-  const labels = [];
-  const conditions = {};
-
   entries.forEach((e) => {
     moods[e.mood] = (moods[e.mood] || 0) + 1;
+  });
 
+  /* ---------------------------------------------
+     2. Temperature Trend (Line Chart)
+  --------------------------------------------- */
+  const temps = [];
+  const labels = [];
+  entries.forEach((e) => {
     labels.push(new Date(e.date).toLocaleDateString());
     temps.push(parseFloat(e.temperature));
+  });
 
+  /* ---------------------------------------------
+     3. Weather Condition Frequency (Bar Chart)
+  --------------------------------------------- */
+  const conditions = {};
+  entries.forEach((e) => {
     conditions[e.condition] = (conditions[e.condition] || 0) + 1;
   });
 
-  const moodCtx = document.getElementById("moodChart").getContext("2d");
-  const tempCtx = document.getElementById("tempChart").getContext("2d");
-  const condCtx = document.getElementById("conditionChart").getContext("2d");
+  /* ---------------------------------------------
+     4. Mood vs Weather Condition (Stacked Bar Chart)
+  --------------------------------------------- */
+  const moodWeatherMap = {};
 
+  entries.forEach((e) => {
+    const condition = e.condition.toLowerCase();
+    const mood = e.mood;
+
+    if (!moodWeatherMap[condition]) {
+      moodWeatherMap[condition] = {};
+    }
+
+    if (!moodWeatherMap[condition][mood]) {
+      moodWeatherMap[condition][mood] = 0;
+    }
+
+    moodWeatherMap[condition][mood] += 1;
+  });
+
+  const conditionLabels = Object.keys(moodWeatherMap);
+  const allMoods = [...new Set(entries.map(e => e.mood))];
+
+  const moodWeatherDatasets = allMoods.map(mood => ({
+    label: mood,
+    data: conditionLabels.map(cond => moodWeatherMap[cond][mood] || 0),
+    backgroundColor: randomColor(),
+  }));
+
+  /* ---------------------------------------------
+     Destroy old charts
+  --------------------------------------------- */
   if (moodChart) moodChart.destroy();
   if (tempChart) tempChart.destroy();
   if (conditionChart) conditionChart.destroy();
+  if (moodWeatherChart) moodWeatherChart.destroy();
 
-  moodChart = new Chart(moodCtx, {
+  /* ---------------------------------------------
+     Render Charts
+  --------------------------------------------- */
+
+  // 1. Mood Pie Chart
+  moodChart = new Chart(document.getElementById("moodChart"), {
     type: "pie",
     data: {
       labels: Object.keys(moods),
-      datasets: [{ data: Object.values(moods) }],
-    },
+      datasets: [{ data: Object.values(moods), backgroundColor: autoColors(Object.keys(moods).length) }],
+    }
   });
 
-  tempChart = new Chart(tempCtx, {
+  // 2. Temperature Line Chart
+  tempChart = new Chart(document.getElementById("tempChart"), {
     type: "line",
     data: {
       labels,
-      datasets: [{ data: temps }],
-    },
+      datasets: [{
+        label: "Temperature (°C)",
+        data: temps,
+        borderWidth: 2,
+        borderColor: "#4a90e2",
+        tension: 0.3
+      }],
+    }
   });
 
-  conditionChart = new Chart(condCtx, {
+  // 3. Weather Condition Bar Chart
+  conditionChart = new Chart(document.getElementById("conditionChart"), {
     type: "bar",
     data: {
       labels: Object.keys(conditions),
-      datasets: [{ data: Object.values(conditions) }],
-    },
+      datasets: [{
+        label: "Frequency",
+        data: Object.values(conditions),
+        backgroundColor: autoColors(Object.keys(conditions).length)
+      }],
+    }
   });
+
+  // 4. Mood vs Weather Stacked Chart
+  moodWeatherChart = new Chart(document.getElementById("moodWeatherChart"), {
+    type: "bar",
+    data: {
+      labels: conditionLabels,
+      datasets: moodWeatherDatasets
+    },
+    options: {
+      responsive: true,
+      scales: {
+        x: { stacked: true },
+        y: { stacked: true, beginAtZero: true }
+      }
+    }
+  });
+}
+
+/* ==========================================================
+   HELPERS
+========================================================== */
+function randomColor() {
+  return `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`;
+}
+
+function autoColors(n) {
+  return Array.from({ length: n }, () => randomColor());
 }
 
 
@@ -234,3 +319,4 @@ async function loadAnalytics() {
 window.addEventListener("load", () => {
   console.log("App Ready");
 });
+
